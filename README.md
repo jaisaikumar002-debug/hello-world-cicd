@@ -3,7 +3,7 @@
 ## 1. Project Overview
 
 ### Project Name
-**Automated Hello World Website Deployment Using GitHub Actions, AWS OIDC, Systems Manager, EC2, and Nginx**
+**Automated My Website Deployment Using GitHub Actions, AWS OIDC, Systems Manager, EC2, and Nginx**
 
 ### Project Objective
 
