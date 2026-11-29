@@ -1,17 +1,17 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080d1a">
-<title>Jai Sai | Cloud DevOps Engineer</title>
+<meta name="description" content="Jai Sai - AWS Cloud DevOps Engineer specializing in AWS, Azure, Kubernetes, Terraform and CI/CD.">
+<title>Jai Sai | AWS Cloud DevOps Engineer</title>
 
-<!-- AOS Animation CSS -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap');
-
 :root {
     --bg: #080d1a;
     --card: #101a2d;
@@ -36,75 +36,6 @@ body {
     overflow-x: hidden;
 }
 
-/* ENHANCED ANIMATION LAYER */
-
-#threeScene {
-    position: absolute;
-    inset: -25px;
-    width: calc(100% + 50px);
-    height: calc(100% + 50px);
-    z-index: 0;
-    pointer-events: none;
-}
-
-.cube-container {
-    position: relative;
-    isolation: isolate;
-}
-
-.cube {
-    z-index: 1;
-}
-
-.hero-content {
-    will-change: transform, opacity;
-}
-
-.card, .timeline-item, .tech, .highlight, .btn {
-    will-change: transform;
-}
-
-.section-heading h2 {
-    text-wrap: balance;
-}
-
-.tech {
-    position: relative;
-    overflow: hidden;
-}
-
-.tech::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(110deg, transparent 20%, rgba(0,229,255,.22), transparent 80%);
-    transform: translateX(-130%);
-    transition: transform .65s ease;
-}
-
-.tech:hover::after {
-    transform: translateX(130%);
-}
-
-.cursor-glow {
-    position: fixed;
-    width: 240px;
-    height: 240px;
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: -1;
-    background: radial-gradient(circle, rgba(0,229,255,.10), transparent 68%);
-    transform: translate(-50%, -50%);
-}
-
-@media (pointer: coarse), (prefers-reduced-motion: reduce) {
-    .cursor-glow, #threeScene {
-        display: none;
-    }
-}
-
-/* BACKGROUND */
-
 #particles {
     position: fixed;
     inset: 0;
@@ -124,7 +55,6 @@ body::before {
       linear-gradient(rgba(0,229,255,.035) 1px, transparent 1px),
       linear-gradient(90deg, rgba(0,229,255,.035) 1px, transparent 1px);
     background-size: 55px 55px;
-    mask-image: linear-gradient(to bottom, black, transparent 90%);
 }
 
 .glow {
@@ -136,9 +66,9 @@ body::before {
     opacity: .12;
     border-radius: 50%;
     z-index: -1;
-    pointer-events: none;
     top: 20%;
     left: -150px;
+    pointer-events: none;
 }
 
 /* NAVIGATION */
@@ -148,33 +78,34 @@ nav {
     top: 0;
     width: 100%;
     z-index: 1000;
-    padding: 20px 8%;
+    padding: 18px 8%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: rgba(8,13,26,.85);
-    backdrop-filter: blur(20px);
+    background: rgba(8,13,26,.88);
+    backdrop-filter: blur(18px);
     border-bottom: 1px solid var(--border);
 }
 
 .logo {
     color: var(--cyan);
-    font-size: 25px;
+    font-size: 23px;
     font-weight: 800;
     letter-spacing: 2px;
+    text-decoration: none;
 }
 
 .nav-links {
     display: flex;
+    gap: 23px;
     align-items: center;
-    gap: 28px;
 }
 
 .nav-links a {
     color: var(--muted);
+    font-size: 12px;
     text-decoration: none;
-    font-size: 13px;
-    transition: .3s;
+    transition: .25s;
 }
 
 .nav-links a:hover {
@@ -183,48 +114,37 @@ nav {
 
 .menu-btn {
     display: none;
-    font-size: 26px;
     color: var(--cyan);
-    cursor: pointer;
+    font-size: 25px;
     background: none;
-    border: none;
+    border: 0;
+    cursor: pointer;
 }
 
 /* COMMON */
 
 section {
-    padding: 110px 10%;
+    padding: 100px 10%;
     scroll-margin-top: 65px;
 }
 
 .section-heading {
     text-align: center;
-    margin-bottom: 55px;
+    margin-bottom: 45px;
 }
 
 .section-heading h2 {
-    font-size: clamp(30px, 4vw, 42px);
-    margin-bottom: 12px;
+    font-size: clamp(29px, 4vw, 40px);
+    margin-bottom: 10px;
 }
 
-.section-heading span {
+.section-heading h2 span {
     color: var(--cyan);
 }
 
 .section-heading p {
+    font-size: 13px;
     color: var(--muted);
-    font-size: 14px;
-}
-
-.tag {
-    display: inline-block;
-    padding: 9px 17px;
-    border: 1px solid var(--border);
-    border-radius: 30px;
-    color: var(--cyan);
-    font-size: 12px;
-    letter-spacing: 2px;
-    background: rgba(0,229,255,.06);
 }
 
 /* HERO */
@@ -234,67 +154,75 @@ section {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 50px;
+    gap: 45px;
     padding-top: 130px;
 }
 
 .hero-content {
-    max-width: 650px;
-    animation: slideIn 1.1s ease;
+    max-width: 690px;
+    animation: slideIn .9s ease;
+}
+
+.tag {
+    display: inline-block;
+    padding: 9px 16px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    color: var(--cyan);
+    font-size: 11px;
+    letter-spacing: 1.8px;
+    background: rgba(0,229,255,.06);
 }
 
 .hero h1 {
-    font-size: clamp(40px, 6vw, 72px);
-    line-height: 1.15;
+    font-size: clamp(42px, 6vw, 72px);
+    line-height: 1.12;
     margin: 25px 0 15px;
 }
 
-.gradient-text {
-    background: linear-gradient(90deg, #00e5ff, #547cff, #00e5ff);
+.gradient {
+    background: linear-gradient(90deg,var(--cyan),var(--blue),var(--cyan));
     background-size: 200%;
     color: transparent;
     background-clip: text;
-    animation: gradientMove 5s linear infinite;
+    animation: gradient 5s linear infinite;
 }
 
 .hero h2 {
+    font-size: clamp(20px,3vw,28px);
     color: #c4d3e9;
-    font-size: clamp(20px, 3vw, 28px);
+}
+
+.typing {
+    font-family: "Space Mono", monospace;
+    color: var(--cyan);
+    margin-top: 15px;
+    min-height: 27px;
 }
 
 .hero p {
     color: var(--muted);
     line-height: 1.9;
-    margin-top: 25px;
-    max-width: 580px;
+    margin-top: 23px;
+    font-size: 14px;
+    max-width: 620px;
 }
 
-.typing {
-    color: var(--cyan);
-    font-family: 'Space Mono', monospace;
-    margin-top: 15px;
-    min-height: 28px;
-}
-
-.cursor {
-    animation: blink .7s infinite;
-}
-
-.hero-buttons {
+.actions, .social, .contact-links {
     display: flex;
-    gap: 15px;
+    gap: 13px;
     flex-wrap: wrap;
-    margin-top: 35px;
+    margin-top: 30px;
 }
 
 .btn {
     display: inline-block;
-    padding: 14px 24px;
+    padding: 13px 21px;
     border-radius: 7px;
     text-decoration: none;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
-    transition: .3s;
+    transition: .25s;
 }
 
 .primary {
@@ -308,42 +236,35 @@ section {
 }
 
 .btn:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 0 25px #00e5ff55;
+    transform: translateY(-4px);
+    box-shadow: 0 0 22px #00e5ff44;
 }
 
-.social-links {
-    display: flex;
-    gap: 20px;
-    margin-top: 35px;
-}
-
-.social-links a {
+.social a {
+    font-size: 12px;
     color: var(--muted);
     text-decoration: none;
-    font-size: 13px;
-    transition: .3s;
 }
 
-.social-links a:hover {
+.social a:hover {
     color: var(--cyan);
 }
 
 /* 3D CUBE */
 
-.cube-container {
-    width: 300px;
-    height: 300px;
+.hero-visual {
+    width: 280px;
+    height: 280px;
     flex-shrink: 0;
-    perspective: 1000px;
     display: grid;
     place-items: center;
+    perspective: 900px;
     animation: float 4s ease-in-out infinite;
 }
 
 .cube {
-    width: 180px;
-    height: 180px;
+    width: 160px;
+    height: 160px;
     position: relative;
     transform-style: preserve-3d;
     animation: rotate 14s linear infinite;
@@ -351,81 +272,23 @@ section {
 
 .face {
     position: absolute;
-    width: 180px;
-    height: 180px;
+    width: 160px;
+    height: 160px;
     display: grid;
     place-items: center;
-    font-size: 55px;
+    font-size: 48px;
     border: 2px solid var(--cyan);
     color: var(--cyan);
     background: rgba(0,229,255,.07);
-    box-shadow: inset 0 0 35px #00e5ff33,
-                0 0 20px #00e5ff22;
-    backdrop-filter: blur(5px);
+    box-shadow: inset 0 0 30px #00e5ff33, 0 0 20px #00e5ff22;
 }
 
-.front { transform: translateZ(90px); }
-.back { transform: rotateY(180deg) translateZ(90px); }
-.right { transform: rotateY(90deg) translateZ(90px); }
-.left { transform: rotateY(-90deg) translateZ(90px); }
-.top { transform: rotateX(90deg) translateZ(90px); }
-.bottom { transform: rotateX(-90deg) translateZ(90px); }
-
-/* INFO CARDS */
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
-    gap: 22px;
-}
-
-.card {
-    background: linear-gradient(145deg,#101a2d,#0c1424);
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    padding: 28px;
-    position: relative;
-    overflow: hidden;
-    transition: .4s;
-}
-
-.card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -100%;
-    height: 2px;
-    width: 100%;
-    background: var(--cyan);
-    transition: .5s;
-}
-
-.card:hover::before {
-    left: 0;
-}
-
-.card:hover {
-    transform: translateY(-10px);
-    border-color: var(--cyan);
-    box-shadow: 0 15px 35px #00e5ff17;
-}
-
-.card-icon {
-    font-size: 32px;
-    margin-bottom: 18px;
-}
-
-.card h3 {
-    color: var(--cyan);
-    margin-bottom: 14px;
-    font-size: 17px;
-}
-
-.card p {
-    color: var(--muted);
-    line-height: 1.8;
-    font-size: 13px;
-}
+.front { transform: translateZ(80px); }
+.back { transform: rotateY(180deg) translateZ(80px); }
+.right { transform: rotateY(90deg) translateZ(80px); }
+.left { transform: rotateY(-90deg) translateZ(80px); }
+.top { transform: rotateX(90deg) translateZ(80px); }
+.bottom { transform: rotateX(-90deg) translateZ(80px); }
 
 /* ABOUT */
 
@@ -437,40 +300,66 @@ section {
 
 .about-content p {
     color: var(--muted);
-    line-height: 2;
-    font-size: 15px;
+    line-height: 1.9;
+    font-size: 14px;
 }
 
-.about-highlights {
+.highlights {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 30px;
+    gap: 10px;
+    margin-top: 25px;
 }
 
 .highlight {
     border: 1px solid var(--border);
-    padding: 12px 17px;
+    padding: 10px 14px;
     border-radius: 8px;
     color: var(--cyan);
-    background: #101a2d;
-    font-size: 12px;
+    background: var(--card);
+    font-size: 11px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 15px;
+    max-width: 700px;
+    margin: 35px auto 0;
+}
+
+.stat {
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+}
+
+.stat strong {
+    display: block;
+    color: var(--cyan);
+    font-size: 23px;
+}
+
+.stat span {
+    font-size: 11px;
+    color: var(--muted);
 }
 
 /* EXPERIENCE */
 
 .timeline {
-    max-width: 850px;
+    max-width: 900px;
     margin: auto;
     border-left: 2px solid var(--cyan);
-    padding-left: 35px;
+    padding-left: 30px;
 }
 
 .timeline-item {
     position: relative;
-    padding: 25px;
-    margin-bottom: 30px;
+    padding: 24px;
+    margin-bottom: 22px;
     border: 1px solid var(--border);
     background: var(--card);
     border-radius: 12px;
@@ -479,69 +368,105 @@ section {
 .timeline-item::before {
     content: "";
     position: absolute;
-    left: -44px;
-    top: 30px;
-    width: 15px;
-    height: 15px;
+    left: -39px;
+    top: 28px;
+    width: 14px;
+    height: 14px;
     border-radius: 50%;
     background: var(--cyan);
-    box-shadow: 0 0 15px var(--cyan);
+    box-shadow: 0 0 14px var(--cyan);
 }
 
-.timeline-item h3 {
+.timeline h3, .card h3 {
     color: var(--cyan);
-    margin-bottom: 10px;
+    font-size: 16px;
+    margin-bottom: 8px;
 }
 
-.timeline-item small {
+.timeline small {
     color: #8194b4;
+    font-size: 11px;
 }
 
-.timeline-item p {
+.timeline p, .card p {
     color: var(--muted);
+    font-size: 12px;
     line-height: 1.8;
     margin-top: 12px;
-    font-size: 13px;
 }
 
-/* TECH STACK */
+/* SKILLS AND PROJECTS */
 
-.tech-list {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 13px;
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 18px;
 }
 
-.tech {
+.card {
+    padding: 25px;
     border: 1px solid var(--border);
-    padding: 13px 20px;
-    border-radius: 9px;
-    color: #c8d8ed;
-    background: #101a2d;
+    border-radius: 14px;
+    background: linear-gradient(145deg,var(--card),#0c1424);
     transition: .3s;
-    font-size: 13px;
+    position: relative;
+    overflow: hidden;
 }
 
-.tech:hover {
+.card:hover {
+    transform: translateY(-7px);
+    border-color: var(--cyan);
+    box-shadow: 0 12px 30px #00e5ff16;
+}
+
+.card-icon {
+    font-size: 29px;
+    margin-bottom: 14px;
+}
+
+.skill-group {
+    margin-bottom: 25px;
+}
+
+.skill-group h3 {
+    font-size: 14px;
     color: var(--cyan);
-    transform: scale(1.08);
-    box-shadow: 0 0 18px #00e5ff22;
+    margin-bottom: 12px;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.chip {
+    border: 1px solid var(--border);
+    padding: 9px 12px;
+    border-radius: 8px;
+    color: #c8d8ed;
+    background: var(--card);
+    font-size: 11px;
+    transition: .3s;
+}
+
+.chip:hover {
+    color: var(--cyan);
+    transform: translateY(-2px);
 }
 
 /* PROJECTS */
 
 .project-card {
-    min-height: 270px;
     display: flex;
     flex-direction: column;
+    min-height: 275px;
 }
 
-.project-card .project-number {
-    font-family: 'Space Mono', monospace;
-    color: #547cff;
-    font-size: 12px;
-    margin-bottom: 18px;
+.project-no {
+    font: 11px "Space Mono", monospace;
+    color: var(--blue);
+    margin-bottom: 15px;
 }
 
 .project-card p {
@@ -549,10 +474,14 @@ section {
 }
 
 .project-card a {
+    font-size: 11px;
     color: var(--cyan);
     text-decoration: none;
-    font-size: 12px;
-    margin-top: 22px;
+    margin-top: 18px;
+}
+
+.project-card a:hover {
+    text-decoration: underline;
 }
 
 /* TERMINAL */
@@ -560,24 +489,23 @@ section {
 .terminal {
     max-width: 850px;
     margin: auto;
-    background: #060a13;
     border: 1px solid var(--border);
-    border-radius: 14px;
+    border-radius: 13px;
     overflow: hidden;
-    box-shadow: 0 0 45px #00e5ff10;
+    background: #060a13;
 }
 
-.terminal-header {
+.terminal-head {
+    padding: 13px 18px;
     background: #151f31;
-    padding: 15px 20px;
     display: flex;
-    gap: 8px;
     align-items: center;
+    gap: 8px;
 }
 
 .dot {
-    width: 11px;
-    height: 11px;
+    width: 10px;
+    height: 10px;
     border-radius: 50%;
 }
 
@@ -585,107 +513,95 @@ section {
 .yellow { background: #ffbd2e; }
 .green { background: #27c93f; }
 
-.terminal-title {
+.terminal-head span:last-child {
+    font-size: 11px;
     color: #8b9bb3;
-    font-size: 12px;
-    margin-left: 10px;
+    margin-left: 8px;
 }
 
 .terminal-body {
-    padding: 25px;
-    min-height: 220px;
-    font-family: 'Space Mono', monospace;
-    font-size: 12px;
-    line-height: 2;
-    color: #aab6ca;
+    padding: 23px;
+    font: 12px/2 "Space Mono", monospace;
+    color: var(--muted);
     white-space: pre-wrap;
-    overflow-wrap: anywhere;
 }
 
-.terminal-body .command {
+.command {
     color: var(--cyan);
 }
 
 /* CERTIFICATIONS */
 
-.cert-card {
+.cert {
     text-align: center;
 }
 
-.cert-card .cert-icon {
-    font-size: 45px;
-    margin-bottom: 18px;
+.cert .card-icon {
+    font-size: 38px;
 }
 
 /* CONTACT */
 
 .contact-box {
-    max-width: 750px;
+    max-width: 760px;
     margin: auto;
     text-align: center;
-    padding: 50px 25px;
+    padding: 45px 25px;
     border: 1px solid var(--border);
-    background: linear-gradient(145deg,#101a2d,#0a1323);
-    border-radius: 18px;
+    background: linear-gradient(145deg,var(--card),#0a1323);
+    border-radius: 17px;
 }
 
 .contact-box p {
     color: var(--muted);
+    font-size: 13px;
     line-height: 1.8;
-    margin-top: 15px;
+    margin-top: 13px;
 }
 
 .contact-links {
-    display: flex;
-    flex-wrap: wrap;
     justify-content: center;
-    gap: 15px;
-    margin-top: 30px;
 }
 
 .contact-links a {
+    font-size: 12px;
     text-decoration: none;
     color: var(--cyan);
     border: 1px solid var(--border);
-    padding: 13px 20px;
+    padding: 12px 17px;
     border-radius: 8px;
-    transition: .3s;
 }
 
 .contact-links a:hover {
     background: #00e5ff15;
-    transform: translateY(-4px);
 }
 
 /* FOOTER */
 
 footer {
-    padding: 30px 10%;
+    padding: 28px 10%;
     text-align: center;
-    background: #101a2d;
+    background: var(--card);
     color: var(--muted);
-    font-size: 12px;
+    font-size: 11px;
     border-top: 1px solid var(--border);
 }
 
-/* BACK TO TOP */
-
 .top-btn {
     position: fixed;
-    bottom: 25px;
-    right: 25px;
-    width: 45px;
-    height: 45px;
-    background: var(--cyan);
-    color: #080d1a;
+    bottom: 22px;
+    right: 22px;
+    width: 43px;
+    height: 43px;
     display: grid;
     place-items: center;
+    background: var(--cyan);
+    color: #080d1a;
     text-decoration: none;
     border-radius: 50%;
-    font-size: 20px;
     opacity: 0;
     pointer-events: none;
-    transition: .3s;
+    transition: .25s;
     z-index: 99;
 }
 
@@ -697,96 +613,68 @@ footer {
 /* ANIMATIONS */
 
 @keyframes rotate {
-    from { transform: rotateX(0) rotateY(0); }
     to { transform: rotateX(360deg) rotateY(360deg); }
 }
 
 @keyframes float {
-    0%,100% { transform: translateY(0); }
-    50% { transform: translateY(-20px); }
+    50% { transform: translateY(-17px); }
 }
 
 @keyframes slideIn {
-    from { opacity: 0; transform: translateX(-60px); }
-    to { opacity: 1; transform: translateX(0); }
+    from { opacity: 0; transform: translateX(-35px); }
+    to { opacity: 1; transform: none; }
 }
 
-@keyframes blink {
-    50% { opacity: 0; }
-}
-
-@keyframes gradientMove {
+@keyframes gradient {
     to { background-position: 200% center; }
 }
 
-/* RESPONSIVE */
-
-@media(max-width:850px) {
+@media(max-width:900px) {
     .hero {
         flex-direction: column;
         text-align: center;
-        padding-top: 150px;
+        padding-top: 145px;
     }
 
-    .hero-content {
-        margin: auto;
-    }
-
-    .hero p {
-        margin-left: auto;
-        margin-right: auto;
-    }
-
-    .hero-buttons, .social-links {
-        justify-content: center;
-    }
-
-    .cube-container {
-        margin-top: 30px;
-    }
+    .hero-content { margin: auto; }
+    .hero p { margin-left: auto; margin-right: auto; }
+    .actions, .social { justify-content: center; }
+    .hero-visual { margin-top: 10px; }
 }
 
-@media(max-width:750px) {
-    nav {
-        padding: 18px 5%;
-    }
+@media(max-width:760px) {
+    nav { padding: 16px 5%; }
 
-    .menu-btn {
-        display: block;
-    }
+    .menu-btn { display: block; }
 
     .nav-links {
         display: none;
         position: absolute;
-        top: 70px;
+        top: 62px;
         left: 0;
         width: 100%;
-        padding: 25px;
+        padding: 22px;
         background: #0b1425;
         flex-direction: column;
-        gap: 25px;
+        gap: 20px;
         border-bottom: 1px solid var(--border);
     }
 
-    .nav-links.open {
-        display: flex;
-    }
+    .nav-links.open { display: flex; }
 
-    section {
-        padding: 85px 6%;
-    }
+    section { padding: 78px 6%; }
 
-    .timeline {
-        margin-left: 8px;
-    }
+    .stats { grid-template-columns: 1fr; }
+
+    .timeline { margin-left: 8px; }
 }
 
-@media(prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        animation-duration:.01ms!important;
+        animation-iteration-count:1!important;
+        scroll-behavior:auto!important;
+        transition-duration:.01ms!important;
     }
 }
 </style>
@@ -800,527 +688,596 @@ footer {
 <!-- NAVIGATION -->
 
 <nav>
-    <div class="logo">JAI SAI.</div>
+<a class="logo" href="#home">JAI SAI.</a>
 
-    <button class="menu-btn" id="menuBtn"
-            aria-label="Toggle navigation"
-            aria-expanded="false">☰</button>
+<button class="menu-btn" id="menuBtn"
+aria-label="Toggle navigation" aria-expanded="false">☰</button>
 
-    <div class="nav-links" id="navLinks">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#certifications">Certifications</a>
-        <a href="#contact">Contact</a>
-    </div>
+<div class="nav-links" id="navLinks">
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#experience">Experience</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#certifications">Certifications</a>
+<a href="#contact">Contact</a>
+</div>
 </nav>
 
 <!-- HERO -->
 
 <section class="hero" id="home">
 
-    <div class="hero-content">
+<div class="hero-content">
 
-        <span class="tag">CLOUD • DEVOPS • AUTOMATION</span>
+<span class="tag">AWS CLOUD • DEVOPS • AUTOMATION</span>
 
-        <h1>
-            Hello, I'm<br>
-            <span class="gradient-text">Jai Sai</span>
-        </h1>
+<h1>Hello, I'm<br>
+<span class="gradient">Jai Sai</span></h1>
 
-        <h2>Cloud DevOps Engineer</h2>
+<h2>AWS Cloud DevOps Engineer</h2>
 
-        <div class="typing">
-            <span id="typingText"></span><span class="cursor">|</span>
-        </div>
+<div class="typing">
+<span id="typingText"></span><span>|</span>
+</div>
 
-        <p>
-            I build scalable cloud infrastructure, automate CI/CD
-            pipelines and deploy reliable applications using AWS,
-            Microsoft Azure, Docker and Kubernetes.
-            Passionate about cloud automation, infrastructure
-            engineering and production reliability.
-        </p>
+<p>
+Cloud / DevOps Engineer at Tata Consultancy Services,
+supporting the GE Aerospace account.
 
-        <div class="hero-buttons">
-            <a href="#projects" class="btn primary">Explore Projects →</a>
-            <a href="#contact" class="btn secondary">Contact Me</a>
-        </div>
+I work with cloud infrastructure, Kubernetes,
+containerization, CI/CD workflows, infrastructure
+automation and production support.
 
-        <div class="social-links">
-            <a href="https://github.com/jaisaikumar002-debug"
-               target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+I enjoy building practical cloud-native projects
+and improving deployment reliability.
+</p>
 
-            <a href="https://www.linkedin.com/in/attada-jaikumar"
-               target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-        </div>
+<div class="actions">
+<a class="btn primary" href="#projects">Explore Projects →</a>
+<a class="btn secondary" href="#contact">Contact Me</a>
+</div>
 
-    </div>
+<div class="social">
+<a href="https://github.com/jaisaikumar002-debug"
+target="_blank" rel="noopener noreferrer">GitHub ↗</a>
 
-    <!-- THREE.JS CANVAS + 3D CUBE -->
+<a href="https://www.linkedin.com/in/attada-jaikumar"
+target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+</div>
 
-    <div class="cube-container">
-        <canvas id="threeScene" aria-hidden="true"></canvas>
+</div>
 
-        <div class="cube">
-            <div class="face front">☁️</div>
-            <div class="face back">🐳</div>
-            <div class="face right">⚙️</div>
-            <div class="face left">🚀</div>
-            <div class="face top">☸️</div>
-            <div class="face bottom">💻</div>
-        </div>
-    </div>
+<div class="hero-visual">
+<div class="cube">
+<div class="face front">☁️</div>
+<div class="face back">🐳</div>
+<div class="face right">⚙️</div>
+<div class="face left">🚀</div>
+<div class="face top">☸️</div>
+<div class="face bottom">💻</div>
+</div>
+</div>
 
 </section>
 
 <!-- ABOUT -->
 
-<section id="about" class="reveal">
+<section id="about">
 
-    <div class="section-heading">
-        <h2>About <span>Me</span></h2>
-        <p>Cloud infrastructure | Automation | Reliability</p>
-    </div>
+<div class="section-heading">
+<h2>About <span>Me</span></h2>
+<p>Cloud infrastructure | Automation | Reliability</p>
+</div>
 
-    <div class="about-content">
+<div class="about-content">
 
-        <p>
-            I am a Cloud DevOps Engineer at Tata Consultancy Services
-            (TCS), working with the GE Aerospace account.
+<p>
+I am a Cloud / DevOps Engineer at Tata Consultancy Services
+(TCS), working with the GE Aerospace account in Visakhapatnam.
 
-            I have 2+ years of experience in cloud infrastructure,
-            Kubernetes administration, CI/CD automation,
-            containerization and production support.
+I have 2+ years of experience across cloud and infrastructure
+operations, Kubernetes administration, CI/CD automation,
+containerization and production support.
 
-            My technical interests include designing cloud-native
-            architectures, implementing deployment automation,
-            managing containerized applications and improving
-            infrastructure reliability.
+My hands-on learning includes AWS services, Azure fundamentals,
+Docker, Amazon EKS, Terraform, GitHub Actions and Azure DevOps.
 
-            I enjoy learning new technologies and building
-            practical DevOps projects to strengthen my
-            cloud engineering skills.
-        </p>
+I focus on practical implementation, troubleshooting
+and continuous improvement.
+</p>
 
-        <div class="about-highlights">
-            <div class="highlight">AWS Cloud</div>
-            <div class="highlight">Microsoft Azure</div>
-            <div class="highlight">Kubernetes</div>
-            <div class="highlight">Docker</div>
-            <div class="highlight">Terraform</div>
-            <div class="highlight">CI/CD</div>
-        </div>
+<div class="highlights">
+<span class="highlight">AWS Solutions Architect Associate</span>
+<span class="highlight">Microsoft Azure</span>
+<span class="highlight">Amazon EKS</span>
+<span class="highlight">Terraform</span>
+<span class="highlight">CI/CD</span>
+<span class="highlight">Linux</span>
+</div>
 
-    </div>
+<div class="stats">
+<div class="stat">
+<strong>2+</strong>
+<span>Years of experience</span>
+</div>
+
+<div class="stat">
+<strong>AWS</strong>
+<span>Cloud certification</span>
+</div>
+
+<div class="stat">
+<strong>DevOps</strong>
+<span>Core focus</span>
+</div>
+</div>
+
+</div>
 </section>
 
 <!-- EXPERIENCE -->
 
-<section id="experience" class="reveal">
+<section id="experience">
 
-    <div class="section-heading">
-        <h2>Professional <span>Experience</span></h2>
-        <p>My career journey</p>
-    </div>
+<div class="section-heading">
+<h2>Professional <span>Experience</span></h2>
+<p>Career journey</p>
+</div>
 
-    <div class="timeline">
+<div class="timeline">
 
-        <div class="timeline-item">
+<div class="timeline-item">
 
-            <h3>Cloud / DevOps Engineer</h3>
+<h3>Cloud / DevOps Engineer</h3>
 
-            <small>
-                Tata Consultancy Services (TCS) |
-                GE Aerospace Account | Apr 2024 – Present
-            </small>
+<small>
+Tata Consultancy Services (TCS) · GE Aerospace Account
+· Visakhapatnam · April 2024 – Present
+</small>
 
-            <p>
-                Working on cloud and middleware-related production
-                support activities, infrastructure operations
-                and application reliability.
-            </p>
+<p>
+Contribute to cloud and middleware-related production
+support, infrastructure operations and application reliability.
+</p>
 
-            <p>
-                • Supporting cloud infrastructure across AWS and Azure.
-                <br>
-                • Working with Kubernetes and containerized workloads.
-                <br>
-                • Supporting CI/CD automation and deployment activities.
-                <br>
-                • Monitoring application health and troubleshooting
-                production issues.
-                <br>
-                • Working with monitoring and incident management tools.
-                <br>
-                • Collaborating with teams to maintain application
-                availability and operational stability.
-            </p>
+<p>
+• Support cloud infrastructure and operational activities
+across AWS and Azure environments.<br>
 
-        </div>
+• Work with containerized workloads and Kubernetes concepts,
+including deployments, services, configuration and troubleshooting.<br>
 
-    </div>
+• Support CI/CD and application deployment activities
+using automation tools and version control.<br>
+
+• Monitor application health, investigate issues and
+collaborate with engineering teams to maintain stability.<br>
+
+• Work within an enterprise delivery environment and
+follow operational processes for production support.
+</p>
+
+</div>
+</div>
 </section>
 
 <!-- SKILLS -->
 
-<section id="skills" class="reveal">
+<section id="skills">
 
-    <div class="section-heading">
-        <h2>Technical <span>Skills</span></h2>
-        <p>Tools and technologies I work with</p>
-    </div>
+<div class="section-heading">
+<h2>Technical <span>Skills</span></h2>
+<p>Platforms, tools and technologies</p>
+</div>
 
-    <div class="grid">
+<div class="grid">
 
-        <div class="card">
-            <div class="card-icon">☁️</div>
-            <h3>Cloud Platforms</h3>
-            <p>
-                Amazon Web Services, Microsoft Azure,
-                EC2, VPC, IAM, S3, EBS, EFS, RDS,
-                ALB, Auto Scaling, Route 53,
-                CloudWatch, Azure VMs, VNets and AKS.
-            </p>
-        </div>
+<div class="card">
+<div class="card-icon">☁️</div>
+<h3>Cloud Platforms – AWS</h3>
+<p>
+EC2, VPC, IAM, S3, EBS, EFS, RDS,
+Application Load Balancer, Auto Scaling,
+Route 53, CloudWatch, Lambda, ECR and EKS.
+</p>
+</div>
 
-        <div class="card">
-            <div class="card-icon">🐳</div>
-            <h3>Containers & Orchestration</h3>
-            <p>
-                Docker, Kubernetes, Amazon EKS,
-                Azure AKS, Helm, Deployments,
-                Services, Ingress, ConfigMaps,
-                Secrets, HPA and rolling updates.
-            </p>
-        </div>
+<div class="card">
+<div class="card-icon">🌐</div>
+<h3>Microsoft Azure</h3>
+<p>
+Azure Virtual Machines, VNets, Storage,
+Load Balancer, Azure Monitor, AKS,
+Azure DevOps and AZ-900 fundamentals.
+</p>
+</div>
 
-        <div class="card">
-            <div class="card-icon">⚙️</div>
-            <h3>CI/CD Automation</h3>
-            <p>
-                Jenkins, GitHub Actions,
-                AWS CodePipeline, Azure DevOps,
-                ArgoCD, automated builds,
-                deployments and pipeline integration.
-            </p>
-        </div>
+<div class="card">
+<div class="card-icon">🐳</div>
+<h3>Containers & Kubernetes</h3>
+<p>
+Docker, Kubernetes, Amazon EKS, AKS,
+Pods, Deployments, Services, Ingress,
+ConfigMaps, Secrets, Persistent Volumes,
+HPA, probes and rolling updates.
+</p>
+</div>
 
-        <div class="card">
-            <div class="card-icon">🏗️</div>
-            <h3>Infrastructure as Code</h3>
-            <p>
-                Terraform, AWS CloudFormation,
-                Ansible, infrastructure provisioning,
-                configuration management
-                and automation.
-            </p>
-        </div>
+<div class="card">
+<div class="card-icon">🔁</div>
+<h3>CI/CD & Release Automation</h3>
+<p>
+Jenkins, GitHub Actions, AWS CodePipeline,
+Azure DevOps Pipelines, Git, GitHub,
+Azure Repos, build workflows and automation.
+</p>
+</div>
 
-        <div class="card">
-            <div class="card-icon">📊</div>
-            <h3>Monitoring & Observability</h3>
-            <p>
-                Prometheus, Grafana, AWS CloudWatch,
-                Azure Monitor, Dynatrace,
-                application monitoring,
-                logging and troubleshooting.
-            </p>
-        </div>
+<div class="card">
+<div class="card-icon">🏗️</div>
+<h3>Infrastructure as Code</h3>
+<p>
+Terraform, AWS CloudFormation and Ansible
+for infrastructure provisioning, repeatable
+configuration and automation.
+</p>
+</div>
 
-        <div class="card">
-            <div class="card-icon">💻</div>
-            <h3>Programming & OS</h3>
-            <p>
-                Linux, Shell Scripting, Python,
-                Git, GitHub, YAML, Groovy,
-                SQL and Java.
-            </p>
-        </div>
+<div class="card">
+<div class="card-icon">📈</div>
+<h3>Monitoring & Observability</h3>
+<p>
+Amazon CloudWatch, Azure Monitor,
+Prometheus, Grafana and Dynatrace;
+application health checks, metrics,
+alerting and troubleshooting.
+</p>
+</div>
 
-    </div>
+<div class="card">
+<div class="card-icon">🐧</div>
+<h3>Operating Systems & Scripting</h3>
+<p>
+Linux administration, Shell scripting,
+Python, YAML, command-line troubleshooting
+and basic automation.
+</p>
+</div>
 
-</section>
+<div class="card">
+<div class="card-icon">🔐</div>
+<h3>Cloud Security & Networking</h3>
+<p>
+IAM roles and policies, least-privilege access,
+OIDC federation concepts, VPC, subnets,
+route tables, security groups and load balancing.
+</p>
+</div>
 
-<!-- TECHNOLOGIES -->
+</div>
 
-<section class="reveal">
+<div style="margin-top:35px">
 
-    <div class="section-heading">
-        <h2>Technology <span>Ecosystem</span></h2>
-        <p>Technologies used across my DevOps learning and projects</p>
-    </div>
+<div class="skill-group">
+<h3>Cloud & Platform</h3>
+<div class="chips">
+<span class="chip">AWS</span>
+<span class="chip">Azure</span>
+<span class="chip">GCP Fundamentals</span>
+<span class="chip">EC2</span>
+<span class="chip">VPC</span>
+<span class="chip">IAM</span>
+<span class="chip">S3</span>
+<span class="chip">RDS</span>
+<span class="chip">ECR</span>
+<span class="chip">EKS</span>
+<span class="chip">AKS</span>
+</div>
+</div>
 
-    <div class="tech-list">
-        <span class="tech">AWS</span>
-        <span class="tech">Azure</span>
-        <span class="tech">Docker</span>
-        <span class="tech">Kubernetes</span>
-        <span class="tech">Amazon EKS</span>
-        <span class="tech">Helm</span>
-        <span class="tech">Terraform</span>
-        <span class="tech">Jenkins</span>
-        <span class="tech">GitHub Actions</span>
-        <span class="tech">ArgoCD</span>
-        <span class="tech">Ansible</span>
-        <span class="tech">Prometheus</span>
-        <span class="tech">Grafana</span>
-        <span class="tech">Linux</span>
-        <span class="tech">Python</span>
-        <span class="tech">Git</span>
-        <span class="tech">Amazon ECR</span>
-        <span class="tech">NGINX</span>
-    </div>
+<div class="skill-group">
+<h3>DevOps Toolchain</h3>
+<div class="chips">
+<span class="chip">Docker</span>
+<span class="chip">Kubernetes</span>
+<span class="chip">Terraform</span>
+<span class="chip">Ansible</span>
+<span class="chip">Jenkins</span>
+<span class="chip">GitHub Actions</span>
+<span class="chip">Azure DevOps</span>
+<span class="chip">Argo CD</span>
+<span class="chip">Helm</span>
+<span class="chip">CloudFormation</span>
+</div>
+</div>
 
+<div class="skill-group">
+<h3>Monitoring, Scripting & OS</h3>
+<div class="chips">
+<span class="chip">Prometheus</span>
+<span class="chip">Grafana</span>
+<span class="chip">Dynatrace</span>
+<span class="chip">CloudWatch</span>
+<span class="chip">Azure Monitor</span>
+<span class="chip">Linux</span>
+<span class="chip">Bash</span>
+<span class="chip">Python</span>
+<span class="chip">Git</span>
+<span class="chip">YAML</span>
+<span class="chip">SQL</span>
+<span class="chip">Java</span>
+</div>
+</div>
+
+</div>
 </section>
 
 <!-- PROJECTS -->
 
-<section id="projects" class="reveal">
+<section id="projects">
 
-    <div class="section-heading">
-        <h2>Featured <span>Projects</span></h2>
-        <p>Hands-on cloud and DevOps implementations</p>
-    </div>
+<div class="section-heading">
+<h2>Featured <span>Projects</span></h2>
+<p>Hands-on cloud and DevOps implementations</p>
+</div>
 
-    <div class="grid">
+<div class="grid">
 
-        <div class="card project-card">
+<div class="card project-card">
+<div class="project-no">PROJECT 01 · AWS / KUBERNETES</div>
+<div class="card-icon">☸️</div>
+<h3>Portfolio Website Deployment on Amazon EKS</h3>
+<p>
+Created a custom HTML/CSS portfolio, built a Docker image,
+pushed it to a private Amazon ECR repository and deployed
+it to Amazon EKS.
 
-            <div class="project-number">PROJECT 01 / AWS</div>
-            <div class="card-icon">☁️</div>
-            <h3>AWS Three-Tier Architecture</h3>
+Configured Kubernetes Deployment and LoadBalancer Service,
+verified pods and services, and troubleshot load balancer
+provisioning and subnet tagging.
+</p>
+<a href="https://github.com/jaisaikumar002-debug"
+target="_blank" rel="noopener noreferrer">
+Explore GitHub repositories ↗
+</a>
+</div>
 
-            <p>
-                Designed a scalable AWS application architecture
-                with public and private subnets, Application Load
-                Balancer, EC2 Auto Scaling, RDS and S3.
+<div class="card project-card">
+<div class="project-no">PROJECT 02 · AWS / GITHUB ACTIONS</div>
+<div class="card-icon">🔐</div>
+<h3>GitHub Actions OIDC Deployment to EC2</h3>
+<p>
+Building a deployment workflow that uses GitHub Actions
+OIDC federation to assume an AWS IAM role without storing
+long-lived AWS access keys.
 
-                Implemented VPC networking, IAM roles,
-                security groups and monitoring.
-            </p>
+The workflow is designed to deploy an application
+to an EC2 environment.
+</p>
+<a href="https://github.com/jaisaikumar002-debug"
+target="_blank" rel="noopener noreferrer">
+View GitHub ↗
+</a>
+</div>
 
-            <a href="https://aws.amazon.com/architecture/"
-               target="_blank" rel="noopener noreferrer">
-               AWS Architecture Reference ↗
-            </a>
+<div class="card project-card">
+<div class="project-no">PROJECT 03 · AZURE DEVOPS / AWS</div>
+<div class="card-icon">🚀</div>
+<h3>Azure DevOps to Amazon ECR Image Pipeline</h3>
+<p>
+Worked through a manual Azure DevOps pipeline flow
+to build application container images and push them
+to private Amazon ECR repositories using AWS role assumption.
 
-        </div>
+Covered IAM permissions, image tagging and pipeline troubleshooting.
+</p>
+<a href="https://github.com/jaisaikumar002-debug"
+target="_blank" rel="noopener noreferrer">
+Explore GitHub ↗
+</a>
+</div>
 
-        <div class="card project-card">
+<div class="card project-card">
+<div class="project-no">PROJECT 04 · AWS / CONTAINERS</div>
+<div class="card-icon">🐳</div>
+<h3>Docker Image Build & Private ECR Registry</h3>
+<p>
+Containerized a static website with Docker, created
+a private Amazon ECR repository, authenticated the
+Docker client, tagged the image and pushed it to ECR
+for Kubernetes deployment.
+</p>
+<a href="https://github.com/jaisaikumar002-debug"
+target="_blank" rel="noopener noreferrer">
+Explore GitHub ↗
+</a>
+</div>
 
-            <div class="project-number">PROJECT 02 / KUBERNETES</div>
-            <div class="card-icon">☸️</div>
-            <h3>HTML Website Deployment on Amazon EKS</h3>
+<div class="card project-card">
+<div class="project-no">PROJECT 05 · KUBERNETES</div>
+<div class="card-icon">⚙️</div>
+<h3>Kubernetes Application Operations</h3>
+<p>
+Practiced Kubernetes resource management using
+Deployments, Pods, Services, namespaces, ConfigMaps,
+Secrets, readiness and liveness probes, replica scaling,
+rollout status and kubectl troubleshooting.
+</p>
+<a href="https://github.com/jaisaikumar002-debug"
+target="_blank" rel="noopener noreferrer">
+Explore GitHub ↗
+</a>
+</div>
 
-            <p>
-                Containerized a custom HTML portfolio using Docker,
-                pushed the image to a private Amazon ECR repository
-                and deployed the application on Amazon EKS.
+<div class="card project-card">
+<div class="project-no">PROJECT 06 · INFRASTRUCTURE AS CODE</div>
+<div class="card-icon">🏗️</div>
+<h3>Terraform & Cloud Infrastructure Practice</h3>
+<p>
+Developing repeatable infrastructure provisioning skills
+with Terraform, including provider configuration,
+variables, resource definitions, outputs, state concepts
+and modular infrastructure design.
+</p>
+<a href="https://github.com/jaisaikumar002-debug"
+target="_blank" rel="noopener noreferrer">
+Explore GitHub ↗
+</a>
+</div>
 
-                Configured Kubernetes deployment, service,
-                IAM permissions and node groups.
-            </p>
-
-            <a href="https://github.com/jaisaikumar002-debug"
-               target="_blank" rel="noopener noreferrer">
-               Explore GitHub ↗
-            </a>
-
-        </div>
-
-        <div class="card project-card">
-
-            <div class="project-number">PROJECT 03 / DEVOPS</div>
-            <div class="card-icon">🚀</div>
-            <h3>Kubernetes CI/CD & Monitoring</h3>
-
-            <p>
-                Built a containerized application deployment
-                workflow using Docker, Kubernetes and Helm.
-                Explored health checks, readiness probes,
-                autoscaling and Prometheus/Grafana monitoring.
-            </p>
-
-            <a href="https://github.com/jaisaikumar002-debug/devops-assignment"
-               target="_blank" rel="noopener noreferrer">
-               View Project Repository ↗
-            </a>
-
-        </div>
-
-        <div class="card project-card">
-
-            <div class="project-number">PROJECT 04 / AUTOMATION</div>
-            <div class="card-icon">⚙️</div>
-            <h3>Jenkins CI/CD Pipeline</h3>
-
-            <p>
-                Created an automated build and deployment
-                workflow using Jenkins, Docker and application
-                servers. Explored pipeline stages, deployment
-                automation and troubleshooting.
-            </p>
-
-            <a href="https://github.com/jaisaikumar002-debug"
-               target="_blank" rel="noopener noreferrer">
-               Explore Repositories ↗
-            </a>
-
-        </div>
-
-    </div>
-
+</div>
 </section>
 
-<!-- DEVOPS TERMINAL -->
+<!-- TERMINAL -->
 
-<section class="reveal">
+<section>
 
-    <div class="section-heading">
-        <h2>DevOps <span>Terminal</span></h2>
-        <p>A small interactive look at my command-line workflow</p>
-    </div>
+<div class="section-heading">
+<h2>DevOps <span>Terminal</span></h2>
+<p>A quick look at common commands in my workflow</p>
+</div>
 
-    <div class="terminal">
+<div class="terminal">
 
-        <div class="terminal-header">
-            <span class="dot red"></span>
-            <span class="dot yellow"></span>
-            <span class="dot green"></span>
-            <span class="terminal-title">jai-sai@cloud-devops:~</span>
-        </div>
+<div class="terminal-head">
+<i class="dot red"></i>
+<i class="dot yellow"></i>
+<i class="dot green"></i>
+<span>jai-sai@cloud-devops:~</span>
+</div>
 
-        <div class="terminal-body" id="terminalOutput">
+<div class="terminal-body">
+
 <span class="command">$ whoami</span>
 Cloud DevOps Engineer
 
-<span class="command">$ aws --version</span>
-AWS CLI configured
+<span class="command">$ aws sts get-caller-identity</span>
+Verify AWS identity and role session
 
-<span class="command">$ docker --version</span>
-Docker environment ready
+<span class="command">$ docker images</span>
+Review locally available container images
 
-<span class="command">$ kubectl get nodes</span>
-NAME              STATUS
-eks-worker-node   Ready
+<span class="command">$ kubectl get pods -A</span>
+Inspect Kubernetes workloads
 
-<span class="command">$ echo "Automating the cloud!"</span>
-Automating the cloud!
+<span class="command">$ terraform plan</span>
+Preview proposed infrastructure changes
+
+<span class="command">$ git status</span>
+Review working tree changes
 
 <span class="command">$ _</span>
-        </div>
 
-    </div>
-
+</div>
+</div>
 </section>
 
 <!-- CERTIFICATIONS -->
 
-<section id="certifications" class="reveal">
+<section id="certifications">
 
-    <div class="section-heading">
-        <h2>Professional <span>Certifications</span></h2>
-        <p>Cloud certifications and technical learning</p>
-    </div>
+<div class="section-heading">
+<h2>Certifications & <span>Learning</span></h2>
+<p>Cloud credentials and technical development</p>
+</div>
 
-    <div class="grid">
+<div class="grid">
 
-        <div class="card cert-card" data-aos="zoom-in" data-aos-duration="850">
+<div class="card cert">
+<div class="card-icon">🏆</div>
+<h3>AWS Certified Solutions Architect – Associate</h3>
+<p>
+Exam: SAA-C03<br>
+Exam score: 944 / 1000<br>
+Earned: July 2026
+</p>
+</div>
 
-            <div class="cert-icon">🏆</div>
-            <h3>AWS SAA-C03</h3>
+<div class="card cert">
+<div class="card-icon">☁️</div>
+<h3>Microsoft Azure Fundamentals</h3>
+<p>
+AZ-900 certification covering cloud concepts,
+Azure services, security, governance and pricing.
+</p>
+</div>
 
-            <p>
-                AWS Certified Solutions Architect – Associate
-                <br><br>
-                Validates knowledge of designing secure,
-                scalable and highly available AWS architectures.
-                <br><br>
-                Exam score: 944 / 1000
-            </p>
+<div class="card cert">
+<div class="card-icon">🤖</div>
+<h3>TCS Generative AI & Cybersecurity</h3>
+<p>
+Technical learning covering generative AI
+concepts and cybersecurity fundamentals.
+</p>
+</div>
 
-        </div>
+<div class="card cert">
+<div class="card-icon">🐍</div>
+<h3>Python with AI / ML / DL</h3>
+<p>
+Grafx IT technical training in Python,
+Artificial Intelligence, Machine Learning
+and Deep Learning.
+</p>
+</div>
 
-        <div class="card cert-card" data-aos="zoom-in" data-aos-duration="850">
+<div class="card cert">
+<div class="card-icon">☕</div>
+<h3>Java Training</h3>
+<p>Softenant Java technical training.</p>
+</div>
 
-            <div class="cert-icon">☁️</div>
-            <h3>Microsoft AZ-900</h3>
-
-            <p>
-                Microsoft Certified: Azure Fundamentals
-                <br><br>
-                Covers cloud concepts, Azure services,
-                cloud security, governance and pricing.
-            </p>
-
-        </div>
-
-    </div>
-
+</div>
 </section>
 
 <!-- CONTACT -->
 
-<section id="contact" class="reveal">
+<section id="contact">
 
-    <div class="section-heading">
-        <h2>Let's <span>Connect</span></h2>
-        <p>Open to Cloud and DevOps engineering opportunities</p>
-    </div>
+<div class="section-heading">
+<h2>Let's <span>Connect</span></h2>
+<p>Open to Cloud and DevOps engineering opportunities</p>
+</div>
 
-    <div class="contact-box">
+<div class="contact-box">
 
-        <h2>Have a project or opportunity?</h2>
+<h2>Have an opportunity or want to collaborate?</h2>
 
-        <p>
-            I am interested in connecting with professionals,
-            recruiters and engineering teams working on
-            Cloud, DevOps, Kubernetes and automation.
-        </p>
+<p>
+I welcome conversations with recruiters, cloud professionals
+and engineering teams working on AWS, Azure, DevOps,
+Kubernetes and automation.
+</p>
 
-        <div class="contact-links">
+<div class="contact-links">
 
-            <a href="https://github.com/jaisaikumar002-debug"
-               target="_blank" rel="noopener noreferrer">
-               GitHub ↗
-            </a>
+<a href="https://github.com/jaisaikumar002-debug"
+target="_blank" rel="noopener noreferrer">GitHub ↗</a>
 
-            <a href="https://www.linkedin.com/in/attada-jaikumar"
-               target="_blank" rel="noopener noreferrer">
-               LinkedIn ↗
-            </a>
+<a href="https://www.linkedin.com/in/attada-jaikumar"
+target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
 
-            <a href="tel:+917330921319">Call Me</a>
+<a href="tel:+917330921319">Call Me</a>
 
-            <a href="mailto:YOUR_EMAIL@example.com">Email Me</a>
+<a href="mailto:YOUR_EMAIL@example.com">Email Me</a>
 
-        </div>
+</div>
 
-    </div>
-
+</div>
 </section>
 
 <footer>
-    <p>© 2026 Jai Sai | Cloud DevOps Engineer</p>
-    <p style="margin-top:10px;color:#00e5ff">
-        Built with HTML, CSS & JavaScript
-    </p>
+© <span id="year">2026</span> Jai Sai · AWS Cloud DevOps Engineer
+<p style="color:#00e5ff;margin-top:8px">
+Built with HTML, CSS & JavaScript
+</p>
 </footer>
 
 <a href="#home" class="top-btn" id="topBtn"
-   aria-label="Back to top">↑</a>
+aria-label="Back to top">↑</a>
 
-<!-- ANIMATION LIBRARIES -->
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/bundled/lenis.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<!-- JAVASCRIPT -->
 
 <script>
 
@@ -1330,13 +1287,13 @@ const menuBtn = document.getElementById("menuBtn");
 const navLinks = document.getElementById("navLinks");
 
 menuBtn.addEventListener("click", () => {
-    const opened = navLinks.classList.toggle("open");
-    menuBtn.setAttribute("aria-expanded", opened);
-    menuBtn.textContent = opened ? "✕" : "☰";
+    const open = navLinks.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.textContent = open ? "✕" : "☰";
 });
 
-document.querySelectorAll(".nav-links a").forEach(link => {
-    link.addEventListener("click", () => {
+document.querySelectorAll(".nav-links a").forEach(a => {
+    a.addEventListener("click", () => {
         navLinks.classList.remove("open");
         menuBtn.setAttribute("aria-expanded", "false");
         menuBtn.textContent = "☰";
@@ -1347,57 +1304,42 @@ document.querySelectorAll(".nav-links a").forEach(link => {
 
 const roles = [
     "AWS Cloud Engineer",
-    "Kubernetes Enthusiast",
-    "DevOps Automation Engineer",
-    "CI/CD Pipeline Developer",
-    "Cloud Infrastructure Engineer"
+    "Kubernetes & Docker",
+    "CI/CD Automation",
+    "Cloud Infrastructure",
+    "Infrastructure as Code"
 ];
 
-let roleIndex = 0;
-let charIndex = 0;
+let ri = 0;
+let ci = 0;
 let deleting = false;
 
-function typeEffect() {
-    const element = document.getElementById("typingText");
-    const current = roles[roleIndex];
+function type() {
+    const el = document.getElementById("typingText");
+    const word = roles[ri];
 
-    element.textContent = current.substring(0, charIndex);
+    el.textContent = word.slice(0, ci);
 
-    if (!deleting && charIndex < current.length) {
-        charIndex++;
-        setTimeout(typeEffect, 85);
-    }
-    else if (deleting && charIndex > 0) {
-        charIndex--;
-        setTimeout(typeEffect, 40);
+    if (!deleting && ci < word.length) {
+        ci++;
+        setTimeout(type, 75);
     }
     else if (!deleting) {
         deleting = true;
-        setTimeout(typeEffect, 1200);
+        setTimeout(type, 1100);
+    }
+    else if (ci > 0) {
+        ci--;
+        setTimeout(type, 35);
     }
     else {
         deleting = false;
-        roleIndex = (roleIndex + 1) % roles.length;
-        setTimeout(typeEffect, 350);
+        ri = (ri + 1) % roles.length;
+        setTimeout(type, 250);
     }
 }
 
-typeEffect();
-
-/* SCROLL REVEAL */
-
-const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add("active");
-            observer.unobserve(entry.target);
-        }
-    });
-}, { threshold: 0.12 });
-
-document.querySelectorAll(".reveal").forEach(element => {
-    observer.observe(element);
-});
+type();
 
 /* BACK TO TOP */
 
@@ -1405,7 +1347,12 @@ const topBtn = document.getElementById("topBtn");
 
 window.addEventListener("scroll", () => {
     topBtn.classList.toggle("show", window.scrollY > 400);
-});
+}, { passive: true });
+
+/* DYNAMIC YEAR */
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
 
 /* PARTICLE ANIMATION */
 
@@ -1413,455 +1360,88 @@ const canvas = document.getElementById("particles");
 const ctx = canvas.getContext("2d");
 
 let particles = [];
-let width, height;
+let w = 0;
+let h = 0;
 
-function resizeCanvas() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+function resize() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
 
-    width = window.innerWidth;
-    height = window.innerHeight;
+    w = innerWidth;
+    h = innerHeight;
 
-    canvas.width = width * dpr;
-    canvas.height = height * dpr;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const count = Math.min(Math.floor(width / 12), 75);
-
-    particles = Array.from({length: count}, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - .5) * .35,
-        vy: (Math.random() - .5) * .35,
-        radius: Math.random() * 1.8 + .5
+    particles = Array.from({
+        length: Math.min(Math.floor(w / 16), 65)
+    }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - .5) * .3,
+        vy: (Math.random() - .5) * .3,
+        r: Math.random() * 1.5 + .4
     }));
 }
 
-function animateParticles() {
-    ctx.clearRect(0, 0, width, height);
+let frame;
+
+function draw() {
+
+    ctx.clearRect(0, 0, w, h);
 
     particles.forEach((p, i) => {
+
         p.x += p.vx;
         p.y += p.vy;
 
-        if (p.x < 0 || p.x > width) p.vx *= -1;
-        if (p.y < 0 || p.y > height) p.vy *= -1;
+        if (p.x < 0 || p.x > w) p.vx *= -1;
+        if (p.y < 0 || p.y > h) p.vy *= -1;
 
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fillStyle = "#00e5ff";
         ctx.fill();
 
-        particles.slice(i + 1).forEach(other => {
-            const dx = p.x - other.x;
-            const dy = p.y - other.y;
-            const distance = Math.sqrt(dx*dx + dy*dy);
+        for (let j = i + 1; j < particles.length; j++) {
 
-            if (distance < 115) {
+            const q = particles[j];
+            const dx = p.x - q.x;
+            const dy = p.y - q.y;
+            const d = Math.hypot(dx, dy);
+
+            if (d < 105) {
+
                 ctx.beginPath();
                 ctx.moveTo(p.x, p.y);
-                ctx.lineTo(other.x, other.y);
+                ctx.lineTo(q.x, q.y);
 
                 ctx.strokeStyle =
-                    `rgba(0,229,255,${.12 * (1-distance/115)})`;
+                    `rgba(0,229,255,${.10 * (1-d/105)})`;
 
                 ctx.stroke();
             }
-        });
+        }
     });
 
-    requestAnimationFrame(animateParticles);
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        frame = requestAnimationFrame(draw);
+    }
 }
 
-resizeCanvas();
-animateParticles();
+resize();
+draw();
 
-window.addEventListener("resize", resizeCanvas);
+window.addEventListener("resize", resize);
 
-</script>
-
-<script>
-
-/* =========================================================
-   ADVANCED ANIMATION SYSTEM
-   GSAP + ScrollTrigger + Lenis + Three.js + Anime.js + AOS
-   ========================================================= */
-
-(() => {
-
-    const reduceMotion =
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    /* AOS ANIMATION */
-
-    if (window.AOS && !reduceMotion) {
-        AOS.init({
-            once: true,
-            offset: 90,
-            duration: 850,
-            easing: "ease-out-cubic"
-        });
+document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+        cancelAnimationFrame(frame);
+    } else {
+        draw();
     }
-
-    /* LENIS SMOOTH SCROLLING */
-
-    if (window.Lenis && !reduceMotion &&
-        window.gsap && window.ScrollTrigger) {
-
-        gsap.registerPlugin(ScrollTrigger);
-
-        const lenis = new Lenis({
-            duration: 1.15,
-            smoothWheel: true,
-            wheelMultiplier: 0.9
-        });
-
-        lenis.on("scroll", ScrollTrigger.update);
-
-        gsap.ticker.add((time) => {
-            lenis.raf(time * 1000);
-        });
-
-        gsap.ticker.lagSmoothing(0);
-
-    } else if (window.gsap && window.ScrollTrigger) {
-        gsap.registerPlugin(ScrollTrigger);
-    }
-
-    /* GSAP ANIMATIONS */
-
-    if (!reduceMotion && window.gsap) {
-
-        // Hero entrance animation
-        gsap.from(".hero-content > *", {
-            y: 28,
-            opacity: 0,
-            duration: 0.85,
-            stagger: 0.13,
-            ease: "power3.out",
-            delay: 0.15
-        });
-
-        // Scroll-based section reveals
-        gsap.utils.toArray("section.reveal").forEach((section) => {
-
-            gsap.fromTo(section,
-                {
-                    autoAlpha: 0,
-                    y: 65
-                },
-                {
-                    autoAlpha: 1,
-                    y: 0,
-                    duration: 1.05,
-                    ease: "power3.out",
-                    scrollTrigger: {
-                        trigger: section,
-                        start: "top 84%",
-                        once: true
-                    }
-                }
-            );
-
-        });
-
-        // Staggered cards
-        gsap.utils.toArray(".grid").forEach((grid) => {
-
-            const items =
-                grid.querySelectorAll(".card:not(.cert-card)");
-
-            if (!items.length) return;
-
-            gsap.from(items, {
-                y: 45,
-                opacity: 0,
-                scale: 0.97,
-                duration: 0.75,
-                stagger: 0.12,
-                ease: "power2.out",
-                scrollTrigger: {
-                    trigger: grid,
-                    start: "top 88%",
-                    once: true
-                }
-            });
-
-        });
-
-        // Timeline animation
-        gsap.utils.toArray(".timeline-item").forEach((item) => {
-
-            gsap.from(item, {
-                x: -55,
-                opacity: 0,
-                duration: 0.9,
-                ease: "power3.out",
-                scrollTrigger: {
-                    trigger: item,
-                    start: "top 88%",
-                    once: true
-                }
-            });
-
-        });
-
-        // Parallax background glow
-        gsap.to(".glow", {
-            y: 130,
-            x: 70,
-            ease: "none",
-            scrollTrigger: {
-                trigger: "body",
-                start: "top top",
-                end: "bottom bottom",
-                scrub: 1.5
-            }
-        });
-
-        // Magnetic button hover
-        document.querySelectorAll(".btn").forEach((button) => {
-
-            button.addEventListener("mousemove", (event) => {
-
-                const rect = button.getBoundingClientRect();
-
-                const dx =
-                    event.clientX - rect.left - rect.width / 2;
-
-                const dy =
-                    event.clientY - rect.top - rect.height / 2;
-
-                gsap.to(button, {
-                    x: dx * 0.10,
-                    y: dy * 0.16,
-                    duration: 0.25,
-                    ease: "power2.out"
-                });
-
-            });
-
-            button.addEventListener("mouseleave", () => {
-
-                gsap.to(button, {
-                    x: 0,
-                    y: 0,
-                    duration: 0.55,
-                    ease: "elastic.out(1, 0.4)"
-                });
-
-            });
-
-        });
-
-    }
-
-    /* ANIME.JS ANIMATIONS */
-
-    if (!reduceMotion && window.anime) {
-
-        anime({
-            targets: ".about-highlights .highlight",
-            opacity: [0, 1],
-            translateY: [18, 0],
-            delay: anime.stagger(100),
-            duration: 700,
-            easing: "easeOutExpo",
-            autoplay: true
-        });
-
-        document.querySelectorAll(".tech").forEach((chip, index) => {
-
-            chip.addEventListener("mouseenter", () => {
-
-                anime.remove(chip);
-
-                anime({
-                    targets: chip,
-                    scale: [1, 1.10],
-                    rotate: [0, index % 2 ? 2 : -2],
-                    duration: 260,
-                    direction: "alternate",
-                    easing: "easeOutQuad"
-                });
-
-            });
-
-        });
-
-    }
-
-    /* THREE.JS 3D ANIMATION */
-
-    const threeCanvas = document.getElementById("threeScene");
-
-    if (threeCanvas && window.THREE && !reduceMotion) {
-
-        try {
-
-            const scene = new THREE.Scene();
-
-            const camera = new THREE.PerspectiveCamera(
-                45, 1, 0.1, 100
-            );
-
-            camera.position.z = 5;
-
-            const renderer = new THREE.WebGLRenderer({
-                canvas: threeCanvas,
-                alpha: true,
-                antialias: true
-            });
-
-            renderer.setPixelRatio(
-                Math.min(window.devicePixelRatio || 1, 2)
-            );
-
-            const geometry = new THREE.IcosahedronGeometry(1.65, 1);
-
-            const material = new THREE.MeshBasicMaterial({
-                color: 0x00e5ff,
-                wireframe: true,
-                transparent: true,
-                opacity: 0.23
-            });
-
-            const wireframe = new THREE.Mesh(
-                geometry,
-                material
-            );
-
-            scene.add(wireframe);
-
-            // Orbiting 3D nodes
-            const nodeGeometry =
-                new THREE.SphereGeometry(0.035, 10, 10);
-
-            const nodeMaterial =
-                new THREE.MeshBasicMaterial({
-                    color: 0x547cff
-                });
-
-            const nodes = new THREE.Group();
-
-            for (let i = 0; i < 34; i++) {
-
-                const node = new THREE.Mesh(
-                    nodeGeometry,
-                    nodeMaterial
-                );
-
-                const phi = Math.acos(-1 + (2 * i) / 34);
-                const theta = Math.sqrt(34 * Math.PI) * phi;
-
-                node.position.set(
-                    1.9 * Math.cos(theta) * Math.sin(phi),
-                    1.9 * Math.sin(theta) * Math.sin(phi),
-                    1.9 * Math.cos(phi)
-                );
-
-                nodes.add(node);
-
-            }
-
-            scene.add(nodes);
-
-            // Responsive canvas
-            const resize = () => {
-
-                const rect =
-                    threeCanvas.getBoundingClientRect();
-
-                const width = Math.max(rect.width, 1);
-                const height = Math.max(rect.height, 1);
-
-                renderer.setSize(width, height, false);
-
-                camera.aspect = width / height;
-                camera.updateProjectionMatrix();
-
-            };
-
-            resize();
-
-            window.addEventListener("resize", resize);
-
-            // Animation loop
-            let frame;
-
-            const render = () => {
-
-                wireframe.rotation.x += 0.0018;
-                wireframe.rotation.y += 0.0025;
-
-                nodes.rotation.y -= 0.0015;
-
-                renderer.render(scene, camera);
-
-                frame = requestAnimationFrame(render);
-
-            };
-
-            render();
-
-            document.addEventListener(
-                "visibilitychange",
-                () => {
-
-                    if (document.hidden) {
-                        cancelAnimationFrame(frame);
-                    } else {
-                        render();
-                    }
-
-                }
-            );
-
-        } catch (error) {
-
-            console.warn(
-                "Three.js scene could not be initialized:",
-                error
-            );
-
-        }
-
-    }
-
-    /* CURSOR FOLLOWING GLOW */
-
-    if (!reduceMotion &&
-        window.matchMedia("(pointer: fine)").matches) {
-
-        const glow = document.createElement("div");
-
-        glow.className = "cursor-glow";
-
-        document.body.appendChild(glow);
-
-        window.addEventListener("pointermove", (event) => {
-
-            if (window.gsap) {
-
-                gsap.to(glow, {
-                    left: event.clientX,
-                    top: event.clientY,
-                    duration: 0.55,
-                    ease: "power2.out"
-                });
-
-            } else {
-
-                glow.style.left = event.clientX + "px";
-                glow.style.top = event.clientY + "px";
-
-            }
-
-        }, { passive: true });
-
-    }
-
-})();
+});
 
 </script>
 
