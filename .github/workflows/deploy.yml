@@ -1,5 +1,5 @@
 
-name: Deploy Hello World to AWS EC2 using SSH
+name: Deploy Hello World to AWS EC2
 
 on:
   push:
@@ -8,6 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  id-token: write
   contents: read
 
 jobs:
@@ -16,251 +17,96 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-
-      # Step 1: Checkout GitHub repository
       - name: Checkout GitHub Repository
         uses: actions/checkout@v4
 
-      # Step 2: Configure AWS credentials
-      - name: Configure AWS Credentials
+      - name: Configure AWS Credentials using OIDC
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
 
-      # Step 3: Verify AWS identity
       - name: Verify AWS Identity
-        run: |
-          aws sts get-caller-identity
+        run: aws sts get-caller-identity
 
-      # Step 4: Get EC2 public IP
-      - name: Get EC2 Public IP
-        id: ec2
+      - name: Deploy Application using AWS SSM
+        shell: bash
         env:
           EC2_INSTANCE_ID: ${{ vars.EC2_INSTANCE_ID }}
         run: |
           set -euo pipefail
 
-          EC2_HOST=$(aws ec2 describe-instances \
+          APP_URL="https://raw.githubusercontent.com/jaisaikumar002-debug/hello-world-cicd/${GITHUB_SHA}/index.html"
+
+          echo "Downloading HTML from commit: ${GITHUB_SHA}"
+
+          PARAMETERS=$(jq -n --arg url "$APP_URL" '{
+            commands: [
+              "set -e",
+              "dnf install nginx -y",
+              "mkdir -p /usr/share/nginx/html",
+              ("curl -fsSL " + $url + " -o /tmp/index.html"),
+              "install -m 0644 /tmp/index.html /usr/share/nginx/html/index.html",
+              "systemctl enable nginx",
+              "systemctl restart nginx",
+              "systemctl is-active nginx",
+              "cmp -s /tmp/index.html /usr/share/nginx/html/index.html",
+              "curl -fsS http://localhost/ -o /tmp/website-output.html",
+              "cmp -s /tmp/index.html /tmp/website-output.html",
+              "echo Deployment verification successful",
+              "cat /usr/share/nginx/html/index.html"
+            ]
+          }')
+
+          COMMAND_ID=$(aws ssm send-command \
             --instance-ids "$EC2_INSTANCE_ID" \
-            --query 'Reservations[0].Instances[0].PublicIpAddress' \
+            --document-name "AWS-RunShellScript" \
+            --parameters "$PARAMETERS" \
+            --query "Command.CommandId" \
             --output text)
 
-          if [ "$EC2_HOST" = "None" ] || [ -z "$EC2_HOST" ]; then
-            echo "EC2 public IP not found"
+          echo "SSM Command ID: $COMMAND_ID"
+
+          STATUS="Pending"
+
+          for i in {1..36}; do
+            STATUS=$(aws ssm get-command-invocation \
+              --command-id "$COMMAND_ID" \
+              --instance-id "$EC2_INSTANCE_ID" \
+              --query "Status" \
+              --output text 2>/dev/null || true)
+
+            echo "Deployment status: $STATUS"
+
+            if [ "$STATUS" = "Success" ]; then
+              break
+            fi
+
+            if [ "$STATUS" = "Failed" ] || \
+               [ "$STATUS" = "Cancelled" ] || \
+               [ "$STATUS" = "TimedOut" ]; then
+              break
+            fi
+
+            sleep 5
+          done
+
+          if [ "$STATUS" != "Success" ]; then
+            echo "Deployment failed."
+
+            aws ssm get-command-invocation \
+              --command-id "$COMMAND_ID" \
+              --instance-id "$EC2_INSTANCE_ID" \
+              --query '{Status:Status,Output:StandardOutputContent,Error:StandardErrorContent}' \
+              --output json || true
+
             exit 1
           fi
 
-          echo "EC2 Public IP: $EC2_HOST"
-          echo "host=$EC2_HOST" >> "$GITHUB_OUTPUT"
-
-      # Step 5: Configure SSH private key
-      - name: Configure SSH Private Key
-        env:
-          EC2_SSH_PRIVATE_KEY: ${{ secrets.EC2_SSH_PRIVATE_KEY }}
-        run: |
-          set -euo pipefail
-
-          mkdir -p ~/.ssh
-          chmod 700 ~/.ssh
-
-          printf '%s\n' "$EC2_SSH_PRIVATE_KEY" > ~/.ssh/ec2_key
-
-          chmod 600 ~/.ssh/ec2_key
-
-      # Step 6: Verify SSH connectivity
-      - name: Test SSH Connection
-        env:
-          EC2_HOST: ${{ steps.ec2.outputs.host }}
-        run: |
-          set -euo pipefail
-
-          ssh-keyscan -H "$EC2_HOST" >> ~/.ssh/known_hosts
-
-          ssh -i ~/.ssh/ec2_key \
-            -o BatchMode=yes \
-            ec2-user@"$EC2_HOST" \
-            "echo SSH connection successful"
-
-      # Step 7: Copy website HTML to EC2
-      - name: Copy Website to EC2
-        env:
-          EC2_HOST: ${{ steps.ec2.outputs.host }}
-        run: |
-          set -euo pipefail
-
-          scp -i ~/.ssh/ec2_key \
-            index.html \
-            ec2-user@"$EC2_HOST":/tmp/index.html
-
-      # Step 8: Install and deploy Nginx
-      - name: Deploy Website using SSH
-        env:
-          EC2_HOST: ${{ steps.ec2.outputs.host }}
-        run: |
-          set -euo pipefail
-
-          ssh -i ~/.ssh/ec2_key \
-            ec2-user@"$EC2_HOST" << 'EOF'
-
-            set -e
-
-            # Install Nginx
-            if command -v dnf >/dev/null 2>&1; then
-              sudo dnf install nginx -y
-            elif command -v yum >/dev/null 2>&1; then
-              sudo yum install nginx -y
-            else
-              echo "Unsupported Linux package manager"
-              exit 1
-            fi
-
-            # Deploy website
-            sudo mkdir -p /usr/share/nginx/html
-
-            sudo install -m 0644 \
-              /tmp/index.html \
-              /usr/share/nginx/html/index.html
-
-            # Enable and restart Nginx
-            sudo systemctl enable nginx
-            sudo systemctl restart nginx
-
-            # Verify Nginx
-            sudo systemctl is-active nginx
-
-            # Verify deployed HTML
-            sudo cmp -s \
-              /tmp/index.html \
-              /usr/share/nginx/html/index.html
-
-            # Verify website response
-            curl -fsS http://localhost/ \
-              -o /tmp/website-output.html
-
-            sudo cmp -s \
-              /tmp/index.html \
-              /tmp/website-output.html
-
-            echo "Deployment verification successful"
-
-            EOF
-
-      # Step 9: Display deployment result
-      - name: Deployment Completed
-        run: |
           echo "Deployment completed successfully!"
-          echo "Website deployed to AWS EC2."
 
-# name: Deploy Hello World to AWS EC2
-
-# on:
-#   push:
-#     branches:
-#       - main
-#   workflow_dispatch:
-
-# permissions:
-#   id-token: write
-#   contents: read
-
-# jobs:
-#   deploy:
-#     name: Deploy Application to EC2
-#     runs-on: ubuntu-latest
-
-#     steps:
-#       - name: Checkout GitHub Repository
-#         uses: actions/checkout@v4
-
-#       - name: Configure AWS Credentials using OIDC
-#         uses: aws-actions/configure-aws-credentials@v4
-#         with:
-#           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
-#           aws-region: ${{ vars.AWS_REGION }}
-
-#       - name: Verify AWS Identity
-#         run: aws sts get-caller-identity
-
-#       - name: Deploy Application using AWS SSM
-#         shell: bash
-#         env:
-#           EC2_INSTANCE_ID: ${{ vars.EC2_INSTANCE_ID }}
-#         run: |
-#           set -euo pipefail
-
-#           APP_URL="https://raw.githubusercontent.com/jaisaikumar002-debug/hello-world-cicd/${GITHUB_SHA}/index.html"
-
-#           echo "Downloading HTML from commit: ${GITHUB_SHA}"
-
-#           PARAMETERS=$(jq -n --arg url "$APP_URL" '{
-#             commands: [
-#               "set -e",
-#               "dnf install nginx -y",
-#               "mkdir -p /usr/share/nginx/html",
-#               ("curl -fsSL " + $url + " -o /tmp/index.html"),
-#               "install -m 0644 /tmp/index.html /usr/share/nginx/html/index.html",
-#               "systemctl enable nginx",
-#               "systemctl restart nginx",
-#               "systemctl is-active nginx",
-#               "cmp -s /tmp/index.html /usr/share/nginx/html/index.html",
-#               "curl -fsS http://localhost/ -o /tmp/website-output.html",
-#               "cmp -s /tmp/index.html /tmp/website-output.html",
-#               "echo Deployment verification successful",
-#               "cat /usr/share/nginx/html/index.html"
-#             ]
-#           }')
-
-#           COMMAND_ID=$(aws ssm send-command \
-#             --instance-ids "$EC2_INSTANCE_ID" \
-#             --document-name "AWS-RunShellScript" \
-#             --parameters "$PARAMETERS" \
-#             --query "Command.CommandId" \
-#             --output text)
-
-#           echo "SSM Command ID: $COMMAND_ID"
-
-#           STATUS="Pending"
-
-#           for i in {1..36}; do
-#             STATUS=$(aws ssm get-command-invocation \
-#               --command-id "$COMMAND_ID" \
-#               --instance-id "$EC2_INSTANCE_ID" \
-#               --query "Status" \
-#               --output text 2>/dev/null || true)
-
-#             echo "Deployment status: $STATUS"
-
-#             if [ "$STATUS" = "Success" ]; then
-#               break
-#             fi
-
-#             if [ "$STATUS" = "Failed" ] || \
-#                [ "$STATUS" = "Cancelled" ] || \
-#                [ "$STATUS" = "TimedOut" ]; then
-#               break
-#             fi
-
-#             sleep 5
-#           done
-
-#           if [ "$STATUS" != "Success" ]; then
-#             echo "Deployment failed."
-
-#             aws ssm get-command-invocation \
-#               --command-id "$COMMAND_ID" \
-#               --instance-id "$EC2_INSTANCE_ID" \
-#               --query '{Status:Status,Output:StandardOutputContent,Error:StandardErrorContent}' \
-#               --output json || true
-
-#             exit 1
-#           fi
-
-#           echo "Deployment completed successfully!"
-
-#           aws ssm get-command-invocation \
-#             --command-id "$COMMAND_ID" \
-#             --instance-id "$EC2_INSTANCE_ID" \
-#             --query '{Status:Status,Output:StandardOutputContent}' \
-#             --output json
+          aws ssm get-command-invocation \
+            --command-id "$COMMAND_ID" \
+            --instance-id "$EC2_INSTANCE_ID" \
+            --query '{Status:Status,Output:StandardOutputContent}' \
+            --output json
